@@ -49,7 +49,14 @@ footer{background:var(--deep);color:#d9eee6;padding:24px 16px;text-align:center;
  </section>
  <section id="mapsection">
   <div class="sectionhead"><div><div class="eyebrow">Geographic view</div><h2>Real map of Dhamtari</h2><p>OpenStreetMap roads, waterways and place labels.</p></div><a class="btn secondary" target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=10/20.70/81.55">Open larger map ↗</a></div>
-  <div class="panel"><div id="map"></div><div class="mapnote">Map tiles © OpenStreetMap contributors. This is a live basemap, not an official village-boundary layer. Water-record pins appear only when you enter valid latitude and longitude; no village coordinates are fabricated.</div></div>
+  <div class="panel">
+   <div class="formgrid" style="margin-bottom:12px">
+    <div class="full"><label for="placeSearch">Find a village / water location</label><input id="placeSearch" placeholder="Search e.g. Kurud, Dhamtari, Chhattisgarh"></div>
+    <div><button class="btn" type="button" id="searchPlace">Find on map</button></div>
+    <div><select id="placeResults" aria-label="Search results"><option value="">Choose a matching place</option></select></div>
+   </div>
+   <p class="hint" id="mapSearchStatus" aria-live="polite">Search a place to locate it. Choose a result to fill latitude and longitude in the Add Water form.</p>
+   <div id="map"></div><div class="mapnote">Map tiles © OpenStreetMap contributors. Place search uses OpenStreetMap's Nominatim geocoder. This is a live basemap, not an official village-boundary layer. Water-record pins appear only for selected search results or coordinates you enter; no coordinates are fabricated.</div></div>
  </section>
 
  <section id="addwater">
@@ -119,6 +126,39 @@ try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(record
 const map=L.map('map').setView([20.70,81.55],10);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const markers=L.layerGroup().addTo(map);
+let searchMatches=[];
+const searchPin=L.marker([20.70,81.55],{draggable:false});
+document.getElementById('searchPlace').addEventListener('click',async()=>{
+ const q=document.getElementById('placeSearch').value.trim();
+ const status=document.getElementById('mapSearchStatus'),select=document.getElementById('placeResults');
+ if(!q){status.textContent='Please enter a village or place name.';return}
+ status.textContent='Searching OpenStreetMap…';select.innerHTML='<option value="">Choose a matching place</option>';
+ try{
+  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&country=India&state=Chhattisgarh&city=Dhamtari&q='+encodeURIComponent(q+' Dhamtari Chhattisgarh');
+  const response=await fetch(url,{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('Search service unavailable');
+  searchMatches=await response.json();
+  if(!searchMatches.length){status.textContent='No matching place found. Try another spelling or enter coordinates manually.';return}
+  searchMatches.forEach((p,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=p.display_name;select.appendChild(option)});
+  status.textContent=searchMatches.length+' possible match(es). Select the correct place from the list.';
+ }catch(err){status.textContent='Place search could not load right now. You can still use the map or enter coordinates manually.'}
+});
+document.getElementById('placeResults').addEventListener('change',()=>{
+ const i=Number(document.getElementById('placeResults').value),p=searchMatches[i];
+ if(!p)return;
+ const lat=Number(p.lat),lon=Number(p.lon);
+ document.getElementById('lat').value=lat.toFixed(6);
+ document.getElementById('lon').value=lon.toFixed(6);
+ if(!document.getElementById('village').value.trim())document.getElementById('village').value=(p.name||p.display_name.split(',')[0]);
+ map.setView([lat,lon],14);searchPin.setLatLng([lat,lon]).bindPopup('<b>Selected location</b><br>'+esc(p.display_name)).addTo(map).openPopup();
+ document.getElementById('mapSearchStatus').textContent='Location selected. Coordinates copied to Add Water form; verify the place before saving.';
+});
+map.on('click',e=>{
+ document.getElementById('lat').value=e.latlng.lat.toFixed(6);
+ document.getElementById('lon').value=e.latlng.lng.toFixed(6);
+ document.getElementById('mapSearchStatus').textContent='Map point selected. Coordinates copied to Add Water form.';
+ searchPin.setLatLng(e.latlng).bindPopup('Selected map point').addTo(map);
+});
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){alert('Could not save. Browser storage may be full or disabled.')}render()}
 function render(){
