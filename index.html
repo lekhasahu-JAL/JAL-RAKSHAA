@@ -22,6 +22,34 @@ label{display:block;font-size:12px;font-weight:750;margin:0 0 6px}input,select,t
 .result{background:var(--mint);padding:14px;border-radius:12px;margin-top:12px}.result strong{font-size:23px;color:var(--deep)}.sourcegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.source{border:1px solid var(--line);border-radius:12px;padding:13px;text-decoration:none;color:var(--ink);background:white}.source b{display:block;color:var(--green);font-size:13px}.source span{font-size:11px;color:var(--muted)}
 footer{background:var(--deep);color:#d9eee6;padding:24px 16px;text-align:center;font-size:12px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.blocks{grid-template-columns:repeat(2,1fr)}#map{height:330px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.sourcegrid{grid-template-columns:1fr}}
+
+/* JAL-RAKSHA FINAL UI REFRESH */
+:root{--green:#087b63;--deep:#073b35;--mint:#e5f7ef;--paper:#f2f8f5;--ink:#14352e;--muted:#647e75;--line:#d7e9e0;--orange:#e6a34b;--red:#c95c50}
+body{background:radial-gradient(ellipse at 8% 0%,#e2f5eb 0,transparent 35%),#f3f8f5;color:var(--ink)}
+header{background:linear-gradient(120deg,#062e2a 0%,#075747 55%,#0c8067 100%);padding-top:25px;padding-bottom:30px;box-shadow:0 12px 30px #062e2a20}
+.brand{font-size:24px;letter-spacing:2.5px}.tag{letter-spacing:.35px}
+nav{padding-top:19px;gap:9px}nav a{background:#ffffff0d;border-color:#ffffff45;transition:.2s}nav a:hover{background:#ffffff24}
+main{max-width:1240px;padding-top:27px}
+.hero{background:linear-gradient(120deg,#073b35,#0a705b);color:white;border-radius:24px;padding:28px 30px;margin:0 0 19px;box-shadow:0 16px 38px #073b3525;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff20;border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.hero .eyebrow{color:#a9e6d0}.hero h1{color:white;font-size:clamp(29px,5vw,46px);letter-spacing:-1.2px}.hero p{color:#d1eee2;max-width:700px}
+.pill{background:#dff8eb;color:#075744;position:relative;z-index:1}
+.stats{gap:14px;margin:16px 0 22px}.stat,.panel,.blockcard{border-color:#dcebe4;border-radius:18px;box-shadow:0 8px 24px #123e2c0a;transition:transform .2s,box-shadow .2s}
+.stat:hover,.blockcard:hover{transform:translateY(-2px);box-shadow:0 12px 28px #123e2c12}
+.stat{padding:19px;border-top:3px solid #0b8065}.stat strong{font-size:30px;letter-spacing:-.8px}
+section{margin-top:32px}.sectionhead{margin-bottom:15px}.sectionhead h2{font-size:25px;letter-spacing:-.5px}.eyebrow{letter-spacing:1.7px}
+.blocks{gap:13px}.blockcard{padding:17px;background:linear-gradient(145deg,#fff,#f7fcf9)}.blockcard strong{font-size:28px}
+.panel{padding:20px}.mapnote{background:#f1f8f4;border-radius:10px;padding:10px}
+#map{height:430px;border-radius:16px;box-shadow:inset 0 0 0 1px #d4e6dd}
+input,select,textarea{border-radius:11px;padding:12px 13px;border-color:#d1e2d9}
+.btn{border-radius:11px;padding:12px 17px;background:linear-gradient(135deg,#087b63,#075b4b);box-shadow:0 5px 12px #087b6320;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}.btn.secondary{box-shadow:none;background:#e9f5ef}
+.btn.danger{box-shadow:none}.notice{border-radius:13px}
+.record{background:#fbfefc;border-radius:13px}.result{border:1px solid #d1e9dc;border-radius:14px}
+.source{border-radius:14px;transition:transform .18s,box-shadow .18s}.source:hover{transform:translateY(-2px);box-shadow:0 8px 20px #123e2c10}
+footer{margin-top:20px;padding:30px 16px}
+@media(max-width:760px){header{padding:20px 16px 23px}.hero{padding:24px 20px;border-radius:19px}.hero:after{right:-140px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:25px}.panel{padding:15px}#map{height:340px}.sectionhead h2{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -30,6 +58,7 @@ footer{background:var(--deep);color:#d9eee6;padding:24px 16px;text-align:center;
  <nav><a href="#overview">Overview</a><a href="#mapsection">Real Map</a><a href="#addwater">Add Water Data</a><a href="#report">Reports</a><a href="#calculators">Calculators</a><a href="#sources">Sources</a></nav>
 </header>
 <main>
+ <div class="notice" style="margin:0 0 18px;background:linear-gradient(90deg,#e6f6ed,#f7fbf8);border-color:#cfe8d9;color:#205747"><b>JAL-RAKSHA · District Water Intelligence</b><br>One place to explore Dhamtari, log field observations, map verified locations and prepare downloadable reports. Official reference figures are source-dated; field records are user-entered and locally stored.</div>
  <div class="hero" id="overview"><div><div class="eyebrow">District dashboard · Chhattisgarh</div><h1>Water status of Dhamtari</h1><p>Explore the district, record village-level water observations and prepare a report from the records you add. Official figures and user-entered observations are clearly separated.</p></div><div class="pill">● Dashboard ready · Data entry enabled</div></div>
  <div class="stats">
   <div class="stat"><small>Administrative blocks</small><strong>4</strong><span>Official district portal</span></div>
@@ -117,7 +146,7 @@ footer{background:var(--deep);color:#d9eee6;padding:24px 16px;text-align:center;
   </div>
  </section>
 </main>
-<footer>JAL-RAKSHA · Complete Water Management Vision<br><span style="opacity:.75">District reference figures are source-dated. User-entered observations are not independently verified.</span></footer>
+<footer>Final interface refresh · Dhamtari district · OpenStreetMap<br><span style="opacity:.75">District reference figures are source-dated. User-entered observations are not independently verified.</span></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const KEY='jalraksha_dhamtari_records_v1';
