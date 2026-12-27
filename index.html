@@ -149,82 +149,17 @@ document.getElementById('waterForm').addEventListener('submit',e=>{
 document.getElementById('downloadReport').addEventListener('click',()=>{
  if(!records.length){alert('Add at least one water record before downloading the report.');return}
  const cols=['Block','Village','Source','Status','Reading','Unit','Date','Recorded by','Latitude','Longitude','Notes'];
- const rows=records.map(r=>[r.block,r.village,r.source,r.status,r.reading,r.unit,r.date,r.observer,r.lat??'',r.red supply). The default 55 L/person/day is an editable demonstration assumption, not a measured Dhamtari average or a universal standard. Use the applicable local service norm and verified delivery records.</div>
-</section>
-
-<section id="rain" class="view">
-<h2>Rainwater harvesting potential</h2><p class="lead">Estimate roof runoff that could be collected over a selected rainfall period.</p>
-<div class="card">
-<label for="rainfall">Rainfall for selected period (mm)</label><input id="rainfall" type="number" min="0" value="100">
-<label for="area">Roof catchment area (m²)</label><input id="area" type="number" min="0" value="100">
-<label for="eff">Collection efficiency (0–1)</label><input id="eff" type="number" min="0" max="1" step=".01" value=".8">
-<label for="capacity">Available storage capacity (litres, optional)</label><input id="capacity" type="number" min="0" placeholder="Leave blank if unknown">
-<button class="primary" onclick="calcRain()">Calculate rainwater potential</button><div id="rainOut" class="output" aria-live="polite"></div>
-</div>
-<div class="note"><b>Formula:</b> Potential harvest (litres) = rainfall (mm) × roof area (m²) × collection efficiency. If storage capacity is entered, the app also shows the maximum volume that could fit in that storage. Actual collection can be lower due to first-flush losses, leakage, overflow and rainfall timing.</div>
-</section>
-
-<section id="ground" class="view">
-<h2>Groundwater observation tracker</h2><p class="lead">Compare readings from the same well or monitoring point, taken using a consistent method.</p>
-<div class="card">
-<label for="well">Observation point ID</label><input id="well" placeholder="Example: W-01">
-<label for="dateA">Earlier reading date</label><input id="dateA" type="date">
-<label for="depthA">Earlier depth to water (metres below ground)</label><input id="depthA" type="number" min="0" step=".01" placeholder="Example: 6.20">
-<label for="dateB">Later reading date</label><input id="dateB" type="date">
-<label for="depthB">Later depth to water (metres below ground)</label><input id="depthB" type="number" min="0" step=".01" placeholder="Example: 7.10">
-<button class="primary" onclick="calcGround()">Compare groundwater readings</button><div id="groundOut" class="output" aria-live="polite"></div>
-</div>
-<div class="info">If the depth below ground increases, the water level is deeper. Two readings do not establish a long-term trend. Compare the same point, method and similar season; do not convert depth (metres) directly into water volume (litres).</div>
-</section>
-
-<section id="lab" class="view">
-<h2>Prevention scenario lab</h2><p class="lead">Test what-if actions and compare the estimated deficit before and after a proposed change.</p>
-<div class="card">
-<label for="baseD">Baseline daily demand (litres)</label><input id="baseD" type="number" min="0" value="55000">
-<label for="baseS">Baseline delivered supply (litres/day)</label><input id="baseS" type="number" min="0" value="50000">
-<label for="reduction">Hypothetical demand reduction (%)</label><input id="reduction" type="number" min="0" max="100" value="10">
-<label for="additional">Additional verified supply available (litres/day)</label><input id="additional" type="number" min="0" value="2000">
-<button class="primary" onclick="calcScenario()">Compare prevention scenario</button><div id="scenarioOut" class="output" aria-live="polite"></div>
-</div>
-<div class="card"><h3>Practical actions to investigate</h3>
-<ul><li>Locate and repair distribution leaks; measure before-and-after losses.</li><li>Assess rooftop rainwater harvesting at suitable homes and public buildings.</li><li>Record seasonal groundwater levels at fixed observation points.</li><li>Discuss efficient irrigation and local water planning with relevant experts.</li><li>Assess recharge structures only after a site-specific technical review.</li></ul></div>
-<div class="info">Scenario outputs are mathematical estimates based on entered assumptions. They are not measured savings, guaranteed outcomes or instructions to extract more groundwater.</div>
-</section>
-
-<section id="method" class="view">
-<h2>Mathematical model & project methodology</h2><p class="lead">The project uses transparent calculations so a judge or community operator can check every input and result.</p>
-<div class="card"><h3>1. Village daily water balance</h3>
-<p><b>Demand:</b> D = P × q</p><p><b>Total delivered supply:</b> S = Ssurface + Sgroundwater + Sother</p><p><b>Estimated deficit:</b> Deficit = max(0, D − S)</p><p class="muted">P = population served; q = chosen planning requirement per person per day. Supply terms must be measured delivered volumes and must not double-count the same water.</p></div>
-<div class="card"><h3>2. Rooftop rainwater harvesting</h3>
-<p>V = R × A × C</p><p class="muted">V = potential litres; R = rainfall in mm; A = roof area in m²; C = collection efficiency between 0 and 1. One millimetre of rain on one square metre equals one litre before losses.</p></div>
-<div class="card"><h3>3. Groundwater observation</h3>
-<p>Change in depth = later depth − earlier depth</p><p class="muted">A positive change means water is deeper below ground at the later reading. This is a depth comparison, not a groundwater storage-volume estimate.</p></div>
-<div class="card"><h3>4. How to test project performance</h3>
-<ul><li>Collect dated rainfall, delivered supply and same-well groundwater observations.</li><li>Use earlier observations to make an estimate, then compare it with later observed values.</li><li>Calculate forecast error only after enough observations exist; report the test period and sample size.</li><li>Compare baseline and prevention scenarios, then measure real changes before claiming actual water savings.</li></ul></div>
-<div class="card"><h3>Computational thinking used</h3>
-<table><tr><th>Skill</th><th>How JAL-RAKSHA uses it</th></tr><tr><td>Decomposition</td><td>Separates demand, surface supply, groundwater, rainfall and storage.</td></tr><tr><td>Pattern recognition</td><td>Compares readings across dates and seasons.</td></tr><tr><td>Abstraction</td><td>Uses a simplified water balance with clearly stated assumptions.</td></tr><tr><td>Algorithm design</td><td>Validates inputs and calculates deficit and scenario changes.</td></tr><tr><td>Simulation</td><td>Tests possible demand and supply changes before action.</td></tr></table></div>
-<div class="card"><h3>Sources & limitations</h3>
-<ul>
-<li><a href="https://dhamtari.gov.in/en/about-district/administrative-setup/block/" target="_blank" rel="noopener">Dhamtari District Administration — Block & Panchayat data</a></li>
-<li><a href="https://dhamtari.gov.in/en/about-district/demography/" target="_blank" rel="noopener">Dhamtari District Administration — Census 2011 demography</a></li>
-<li><a href="https://cgwrd.in/water-resources/ground-water-status" target="_blank" rel="noopener">CGWRD — Ground Water Status</a></li>
-<li><a href="https://www.cgwb.gov.in/old_website/Regions/NCCR/Reports/Ground%20Water%20Year%20Book_2020-21_NCCR.pdf" target="_blank" rel="noopener">CGWB — Ground Water Year Book 2020–21</a></li>
-</ul>
-<p class="muted">This offline prototype does not automatically fetch live rainfall, groundwater or water-supply data. District-level statistics do not replace village-level measurements. It does not model aquifer recharge, specific yield, reservoir operations or crop-wise irrigation demand. These require additional verified datasets and expert validation.</p></div>
-<button class="primary" onclick="downloadReport()">Download session results</button>
-<button class="ghost" onclick="window.print()" style="width:100%;margin-top:9px">Print project summary</button>
-</section>
-</main>
-<footer>JAL-RAKSHA • RBVP Mathematical Modelling & Computational Thinking<br>Developed by Lekha Sahu • Dhamtari, Chhattisgarh</footer>
-<script>
-const $=id=>document.getElementById(id),results=[];
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.view).classList.add('active');window.scrollTo(0,0)}));
-function n(id){return Number($(id).value)}function fmt(x){return Math.round(x).toLocaleString('en-IN')}function show(id,s){$(id).innerHTML=s;$(id).style.display='block'}function log(s){results.push(new Date().toLocaleString()+' — '+s)}
-function calcBalance(){let p=n('pop'),q=n('lpcd'),a=n('surface'),b=n('gwSupply'),c=n('other');if(p<=0||q<=0||a<0||b<0||c<0){show('balanceOut','Please enter valid values. Population and requirement must be above zero; supply cannot be negative.');return}let d=p*q,s=a+b+c,g=d-s,def=Math.max(0,g),coverage=d?100*s/d:0,name=$('vname').value.trim()||'Unnamed pilot area';let msg=`${name}: demand ${fmt(d)} L/day; delivered supply ${fmt(s)} L/day; estimated deficit ${fmt(def)} L/day; supply coverage ${coverage.toFixed(1)}%.`;show('balanceOut',`<div class="grid"><div class="metric"><small>Estimated daily demand</small><b>${fmt(d)} L</b></div><div class="metric"><small>Total delivered supply</small><b>${fmt(s)} L</b></div></div><p class="big" style="margin:12px 0 0">${fmt(def)} L/day</p><b>${g>0?'Estimated daily deficit':g<0?'Estimated daily surplus':'Demand equals supply'}</b><p>Demand coverage: ${coverage.toFixed(1)}%</p><p class="muted">This result uses only the values entered above.</p>`);log(msg)}
-function calcRain(){let r=n('rainfall'),a=n('area'),c=n('eff'),cap=$('capacity').value.trim()===''?null:n('capacity');if(r<0||a<0||c<0||c>1||(cap!==null&&cap<0)){show('rainOut','Enter valid values. Collection efficiency must be between 0 and 1.');return}let v=r*a*c,fit=cap===null?null:Math.min(v,cap),msg=`Rainwater potential ${fmt(v)} L from ${r} mm rainfall, ${a} m² roof, efficiency ${c}.`;show('rainOut',`<p class="big">${fmt(v)} litres</p><b>Potential harvest before storage limit</b>${fit===null?'':`<p>Maximum that fits in entered storage: <b>${fmt(fit)} litres</b></p>`}<p class="muted">Actual collection can be lower due to runoff losses and rainfall timing.</p>`);log(msg)}
-function calcGround(){let a=n('depthA'),b=n('depthB'),d1=$('dateA').value,d2=$('dateB').value;if(!d1||!d2||$('depthA').value===''||$('depthB').value===''||a<0||b<0||new Date(d2)<=new Date(d1)){show('groundOut','Enter two non-negative readings and make sure the later date is after the earlier date.');return}let delta=b-a,meaning=delta>0?'Water is deeper below ground in the later reading.':delta<0?'Water is shallower below ground in the later reading.':'No change between these two readings.';let msg=`Point ${$('well').value||'unspecified'}: depth changed ${delta.toFixed(2)} m from ${d1} to ${d2}. ${meaning}`;show('groundOut',`<p class="big">${delta>0?'+':''}${delta.toFixed(2)} m</p><b>Change in depth to water</b><p>${meaning}</p><p>Earlier: ${a.toFixed(2)} m below ground • Later: ${b.toFixed(2)} m below ground</p>`);log(msg)}
-function calcScenario(){let d=n('baseD'),s=n('baseS'),r=n('reduction'),a=n('additional');if(d<0||s<0||r<0||r>100||a<0){show('scenarioOut','Enter valid values. Reduction must be between 0 and 100%; other values cannot be negative.');return}let before=Math.max(0,d-s),nd=d*(1-r/100),ns=s+a,after=Math.max(0,nd-ns),improve=before-after,msg=`Baseline deficit ${fmt(before)} L/day; scenario deficit ${fmt(after)} L/day; estimated deficit reduction ${fmt(improve)} L/day.`;show('scenarioOut',`<div class="grid"><div class="metric"><small>Baseline deficit</small><b>${fmt(before)} L</b></div><div class="metric"><small>Scenario deficit</small><b>${fmt(after)} L</b></div></div><p class="big" style="margin:12px 0 0">${fmt(improve)} L/day</p><b>Estimated deficit reduction in this scenario</b><p>Scenario demand: ${fmt(nd)} L/day • Scenario supply: ${fmt(ns)} L/day</p><p class="muted">Hypothetical result, not measured savings.</p>`);log(msg)}
-function downloadReport(){let content='JAL-RAKSHA — DHAMTARI RBVP PROJECT\\nStudent Developer: Lekha Sahu\\nGenerated: '+new Date().toLocaleString()+'\\n\\n'+(results.length?results.join('\\n\\n'):'No calculations have been recorded in this session.')+'\\n\\nNote: All results are estimates from user-entered values, not official forecasts.';let blob=new Blob([content],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='JAL-RAKSHA-Exhibition-Results.txt';a.click();URL.revokeObjectURL(url)}
+ const rows=records.map(r=>[r.block,r.village,r.source,r.status,r.reading,r.unit,r.date,r.observer,r.lat??'',r.lon??'',r.notes]);
+ const csv=[cols,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='JAL-RAKSHA-Dhamtari-Water-Report.csv';a.click();URL.revokeObjectURL(url);
+});
+function num(id){return Number(document.getElementById(id).value)}
+function calcDemand(){const p=num('population'),pc=num('percapita'),s=document.getElementById('supply').value===''?null:num('supply');if(p<0||pc<0||!Number.isFinite(p)||!Number.isFinite(pc)||document.getElementById('population').value===''||document.getElementById('percapita').value===''){demandResult.textContent='Enter valid population and per-person supply.';return}const d=p*pc;demandResult.innerHTML=`Estimated daily demand<br><strong>${d.toLocaleString('en-IN')} L/day</strong>${s!==null?`<br>Supply gap: <b>${Math.max(0,d-s).toLocaleString('en-IN')} L/day</b>`:''}`}
+function calcRain(){const r=num('rainfall'),a=num('roof'),e=num('efficiency');if([r,a,e].some(x=>!Number.isFinite(x))||['rainfall','roof','efficiency'].some(id=>document.getElementById(id).value==='')||e<0||e>100||r<0||a<0){rainResult.textContent='Enter valid values. Efficiency must be 0–100%.';return}const v=r*a*(e/100);rainResult.innerHTML=`Estimated harvestable water<br><strong>${v.toLocaleString('en-IN',{maximumFractionDigits:2})} litres/year</strong>`}
+function calcGround(){const a=num('earlier'),b=num('later');if(!Number.isFinite(a)||!Number.isFinite(b)||earlier.value===''||later.value===''){groundResult.textContent='Enter both groundwater readings.';return}const d=b-a;groundResult.innerHTML=`Change in depth: <strong>${d.toFixed(2)} m</strong><br>${d>0?'Water level is deeper below ground.':d<0?'Water level is closer to the ground surface.':'No change in depth.'}`}
+obsdate.value=new Date().toISOString().slice(0,10);
+render();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
-</body></html>
+</body>
+</html>
