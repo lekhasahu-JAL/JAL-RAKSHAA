@@ -17,7 +17,9 @@ main{max-width:1180px;margin:auto;padding:20px 16px 60px}.hero{display:flex;just
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.panel,.blockcard{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 5px 18px #153d2e08}.stat small{color:var(--muted);font-weight:650}.stat strong{display:block;font-size:27px;margin:5px 0;color:var(--deep)}.stat span{font-size:11px;color:var(--muted)}
 section{margin-top:28px;scroll-margin-top:15px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}.sectionhead h2{margin:3px 0;font-size:23px}.sectionhead p{margin:0;color:var(--muted);font-size:13px}
 .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.blockcard{padding:14px}.blockcard b{display:block;font-size:14px}.blockcard strong{font-size:23px;color:var(--green)}.blockcard small{display:block;color:var(--muted);font-size:11px}
-#map{height:390px;border-radius:14px;border:1px solid var(--line);z-index:1}.mapnote{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.5}
+#map{height:390px;border-radius:14px;border:1px solid var(--line);z-index:1}
+.explorer-tools{display:grid;grid-template-columns:1fr auto;gap:10px}.explorer-results{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.place-card{border:1px solid var(--line);background:#fbfefc;border-radius:12px;padding:12px;text-align:left;cursor:pointer;color:var(--ink)}.place-card b{display:block;color:var(--green);font-size:13px}.place-card small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.filterbar{display:grid;grid-template-columns:1fr 170px;gap:9px;margin:10px 0}.boundary-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px}
+@media(max-width:600px){.explorer-tools,.filterbar{grid-template-columns:1fr}.explorer-results{grid-template-columns:1fr}}.mapnote{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.5}
 label{display:block;font-size:12px;font-weight:750;margin:0 0 6px}input,select,textarea{width:100%;border:1px solid #cfe0d8;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #0b6b5715}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.full{grid-column:1/-1}.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:white;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#eaf5ef;color:var(--deep);border:1px solid var(--line)}.btn.danger{background:#fff0ee;color:#a13d34;border:1px solid #f2d1cd}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.notice{padding:12px 14px;background:#fff8e9;border:1px solid #f2dfb9;border-radius:12px;color:#745322;font-size:12px;line-height:1.5;margin-top:12px}
 .record{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:9px;display:flex;justify-content:space-between;gap:12px;align-items:start}.record b{font-size:14px}.record small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #c9ddd3;border-radius:12px;font-size:13px}
 .result{background:var(--mint);padding:14px;border-radius:12px;margin-top:12px}.result strong{font-size:23px;color:var(--deep)}.sourcegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.source{border:1px solid var(--line);border-radius:12px;padding:13px;text-decoration:none;color:var(--ink);background:white}.source b{display:block;color:var(--green);font-size:13px}.source span{font-size:11px;color:var(--muted)}
@@ -77,8 +79,17 @@ footer{margin-top:20px;padding:30px 16px}
   </div>
   <div class="notice">Data note: The district block page lists 653 villages and is marked updated 10 May 2022. Another district page displays a different total. This dashboard uses 653 as requested and shows the source date rather than claiming a newly verified 2026 count.</div>
  </section>
+ <section id="villageexplorer">
+  <div class="sectionhead"><div><div class="eyebrow">Village-level navigation</div><h2>Dhamtari village explorer</h2><p>Search a village or local water location and open its mapped position.</p></div></div>
+  <div class="panel">
+   <div class="explorer-tools"><input id="villageQuery" placeholder="Enter village name, e.g. Sihawa, Kurud, Megha" aria-label="Search village"><button class="btn" id="exploreVillage" type="button">Explore village</button></div>
+   <div class="hint" id="villageExplorerStatus" aria-live="polite">Search uses OpenStreetMap place records. Results are geographic matches, not an official revenue-village register.</div>
+   <div id="villageExplorerResults" class="explorer-results"></div>
+   <div class="boundary-note">District boundary overlay is sourced from OpenStreetMap community mapping where available. For official village polygons, use the Government of India NWIC village-boundary GeoJSON resource linked below.</div>
+  </div>
+ </section>
  <section id="mapsection">
-  <div class="sectionhead"><div><div class="eyebrow">Geographic view</div><h2>Real map of Dhamtari</h2><p>OpenStreetMap roads, waterways and place labels.</p></div><a class="btn secondary" target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=10/20.70/81.55">Open larger map ↗</a></div>
+  <div class="sectionhead"><div><div class="eyebrow">Geographic view</div><h2>Real map of Dhamtari</h2><p>OpenStreetMap roads, waterways and place labels with an available district boundary overlay.</p></div><a class="btn secondary" target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=10/20.70/81.55">Open larger map ↗</a></div>
   <div class="panel">
    <div class="formgrid" style="margin-bottom:12px">
     <div class="full"><label for="placeSearch">Find a village / water location</label><input id="placeSearch" placeholder="Search e.g. Kurud, Dhamtari, Chhattisgarh"></div>
@@ -111,7 +122,7 @@ footer{margin-top:20px;padding:30px 16px}
      <p class="hint">Records are saved in this browser on this device. They are not automatically sent to a government database or shared online.</p>
     </form>
    </div>
-   <div class="panel"><div class="sectionhead"><div><h2 style="font-size:18px">Saved observations</h2><p id="recordSummary">No records added yet.</p></div></div><div id="recordList"><div class="empty">Your added water records will appear here.</div></div></div>
+   <div class="panel"><div class="sectionhead"><div><h2 style="font-size:18px">Saved observations</h2><p id="recordSummary">No records added yet.</p></div></div><div class="filterbar"><input id="recordSearch" placeholder="Filter by village or block"><select id="recordStatusFilter"><option value="">All water statuses</option><option>Available</option><option>Low supply</option><option>Dry / unavailable</option><option>Water quality concern</option></select></div><div id="recordList"><div class="empty">Your added water records will appear here.</div></div></div>
   </div>
  </section>
 
@@ -141,7 +152,7 @@ footer{margin-top:20px;padding:30px 16px}
    <a class="source" href="https://dhamtari.gov.in/en/about-district/administrative-setup/block/" target="_blank" rel="noopener"><b>Dhamtari district · Blocks & Panchayats ↗</b><span>Block-wise village and Gram Panchayat counts.</span></a>
    <a class="source" href="https://cgwb.gov.in/cgwbpnm/public/publication-detail/2005" target="_blank" rel="noopener"><b>CGWB · Ground Water Year Book 2024–25 ↗</b><span>Official groundwater monitoring publication.</span></a>
    <a class="source" href="https://mausam.imd.gov.in/responsive/rainfallinformation_swd.php" target="_blank" rel="noopener"><b>IMD · District rainfall information ↗</b><span>Daily, weekly, monthly and cumulative rainfall.</span></a>
-   <a class="source" href="https://nwdp.nwic.gov.in/dataset/village-boundary" target="_blank" rel="noopener"><b>NWDP · Village boundary dataset ↗</b><span>Government village boundary GeoJSON resource.</span></a>
+   <a class="source" href="https://nwdp.nwic.gov.in/dataset/village-boundary" target="_blank" rel="noopener"><b>NWDP / NWIC · Chhattisgarh village boundaries ↗</b><span>Government of India GeoJSON resource; metadata says updated 1 May 2025. Download and filter Dhamtari features for official village polygons.</span></a>
    <a class="source" href="https://dhamtari.gov.in/en/about-district/demography/" target="_blank" rel="noopener"><b>Dhamtari district · Demography ↗</b><span>Census-based district profile.</span></a>
    <a class="source" href="https://www.openstreetmap.org/" target="_blank" rel="noopener"><b>OpenStreetMap ↗</b><span>Interactive base map and geographic context.</span></a>
   </div>
@@ -158,6 +169,34 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,att
 const markers=L.layerGroup().addTo(map);
 let searchMatches=[];
 const searchPin=L.marker([20.70,81.55],{draggable:false});
+let districtBoundaryLayer=null;
+(async function loadDistrictBoundary(){
+ try{
+  const u='https://nominatim.openstreetmap.org/search?format=jsonv2&q='+encodeURIComponent('Dhamtari district, Chhattisgarh, India')+'&polygon_geojson=1&limit=1';
+  const res=await fetch(u,{headers:{'Accept':'application/json'}});if(!res.ok)return;
+  const found=await res.json();if(!found.length||!found[0].geojson)return;
+  if(districtBoundaryLayer)map.removeLayer(districtBoundaryLayer);
+  districtBoundaryLayer=L.geoJSON(found[0].geojson,{style:{color:'#087b63',weight:3,opacity:.9,fillColor:'#35b98c',fillOpacity:.07,dashArray:'7 5'}}).addTo(map);
+  const bounds=districtBoundaryLayer.getBounds();if(bounds.isValid())map.fitBounds(bounds,{padding:[18,18]});
+  document.getElementById('mapSearchStatus').textContent='Dhamtari district boundary overlay loaded from OpenStreetMap community data.';
+ }catch(e){document.getElementById('mapSearchStatus').textContent='Base map is available; district boundary overlay could not be loaded.'}
+})();
+async function exploreVillage(){
+ const q=document.getElementById('villageQuery').value.trim(),status=document.getElementById('villageExplorerStatus'),out=document.getElementById('villageExplorerResults');
+ if(!q){status.textContent='Enter a village name first.';return}
+ status.textContent='Searching mapped places…';out.innerHTML='';
+ try{
+  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&country=India&q='+encodeURIComponent(q+', Dhamtari, Chhattisgarh, India');
+  const res=await fetch(url,{headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('search');
+  const places=await res.json();if(!places.length){status.textContent='No mapped match found. Try another spelling or use the map search below.';return}
+  status.textContent=places.length+' mapped match(es). Choose the correct village/place.';
+  places.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='place-card';const name=p.name||p.display_name.split(',')[0];b.innerHTML='<b>'+esc(name)+'</b><small>'+esc(p.display_name)+'</small>';b.addEventListener('click',()=>{const lat=Number(p.lat),lon=Number(p.lon);map.setView([lat,lon],14);searchPin.setLatLng([lat,lon]).bindPopup('<b>'+esc(name)+'</b><br>'+esc(p.display_name)).addTo(map).openPopup();document.getElementById('placeSearch').value=name;document.getElementById('lat').value=lat.toFixed(6);document.getElementById('lon').value=lon.toFixed(6);document.getElementById('village').value=name;document.getElementById('mapSearchStatus').textContent='Village location selected. Coordinates copied to Add Water Data; verify before saving.';document.getElementById('mapsection').scrollIntoView({behavior:'smooth'});});out.appendChild(b)});
+ }catch(e){status.textContent='Village search is temporarily unavailable. The OpenStreetMap base map remains usable.'}
+}
+document.getElementById('exploreVillage').addEventListener('click',exploreVillage);
+document.getElementById('villageQuery').addEventListener('keydown',e=>{if(e.key==='Enter')exploreVillage()});
+document.getElementById('recordSearch').addEventListener('input',render);
+document.getElementById('recordStatusFilter').addEventListener('change',render);
 document.getElementById('searchPlace').addEventListener('click',async()=>{
  const q=document.getElementById('placeSearch').value.trim();
  const status=document.getElementById('mapSearchStatus'),select=document.getElementById('placeResults');
@@ -195,8 +234,10 @@ function render(){
  document.getElementById('recordCount').textContent=records.length;
  document.getElementById('recordSummary').textContent=records.length?records.length+' saved observation(s)':'No records added yet.';
  const list=document.getElementById('recordList');
- if(!records.length)list.innerHTML='<div class="empty">Your added water records will appear here.</div>';
- else list.innerHTML=records.map(r=>`<div class="record"><div><b>${esc(r.village)} · ${esc(r.block)}</b><small>${esc(r.source)} · ${esc(r.status)}<br>${esc(r.date)}${r.reading!==''?' · '+esc(r.reading)+' '+esc(r.unit):''}${r.notes?' · '+esc(r.notes):''}</small></div><button class="btn danger" onclick="removeRecord('${r.id}')">Delete</button></div>`).join('');
+ const query=(document.getElementById('recordSearch')?.value||'').trim().toLowerCase(),statusFilter=document.getElementById('recordStatusFilter')?.value||'';
+ const visibleRecords=records.filter(r=>(!query||(r.village+' '+r.block).toLowerCase().includes(query))&&(!statusFilter||r.status===statusFilter));
+ if(!visibleRecords.length)list.innerHTML='<div class="empty">'+(records.length?'No observations match this filter.':'Your added water records will appear here.')+'</div>';
+ else list.innerHTML=visibleRecords.map(r=>`<div class="record"><div><b>${esc(r.village)} · ${esc(r.block)}</b><small>${esc(r.source)} · ${esc(r.status)}<br>${esc(r.date)}${r.reading!==''?' · '+esc(r.reading)+' '+esc(r.unit):''}${r.notes?' · '+esc(r.notes):''}</small></div><button class="btn danger" onclick="removeRecord('${r.id}')">Delete</button></div>`).join('');
  const counts={'Available':0,'Low supply':0,'Dry / unavailable':0,'Water quality concern':0};
  records.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
  document.getElementById('availableCount').textContent=counts['Available'];
