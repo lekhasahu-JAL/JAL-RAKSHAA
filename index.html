@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- JAL-RAKSHA publish refresh: 2026-12-28 -->
+<!-- JAL-RAKSHA map + layout fix: 2026-12-28 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b3b35">
@@ -56,13 +56,13 @@ footer{margin-top:20px;padding:30px 16px}
 
 /* APP MODULE GRID — compact, side-by-side dashboard navigation */
 .module-section{margin:20px 0 28px}
-.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.module-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px;width:100%}
 .module-card{min-width:0;display:flex;align-items:center;gap:13px;padding:16px 14px;border:1px solid #d7e9e0;border-radius:17px;background:linear-gradient(145deg,#fff,#f4fbf7);color:var(--ink);text-decoration:none;box-shadow:0 7px 20px #123e2c0a;transition:transform .18s,box-shadow .18s,border-color .18s}
 .module-card:hover{transform:translateY(-3px);border-color:#91cdb5;box-shadow:0 12px 25px #087b6318}
 .module-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:14px;background:#e4f5ec;font-size:23px}
 .module-copy{min-width:0}.module-copy b{display:block;font-size:14px;line-height:1.25}.module-copy small{display:block;margin-top:4px;color:var(--muted);font-size:11px;line-height:1.35}
 .module-arrow{margin-left:auto;color:#0b8065;font-size:18px;font-weight:800}
-@media(max-width:760px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.module-card{padding:12px 10px;gap:9px;border-radius:14px}.module-icon{width:37px;height:37px;flex-basis:37px;border-radius:11px;font-size:20px}.module-copy b{font-size:12px}.module-copy small{font-size:10px}.module-arrow{font-size:15px}}
+@media(max-width:760px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}.module-card{padding:12px 10px;gap:9px;border-radius:14px}.module-icon{width:37px;height:37px;flex-basis:37px;border-radius:11px;font-size:20px}.module-copy b{font-size:12px}.module-copy small{font-size:10px}.module-arrow{font-size:15px}}
 @media(max-width:350px){.module-grid{grid-template-columns:1fr}}
 
 
@@ -123,7 +123,8 @@ footer{margin-top:20px;padding:30px 16px}
    <div class="formgrid" style="margin-bottom:12px">
     <div class="full"><label for="placeSearch">Find a village / water location</label><input id="placeSearch" placeholder="Search e.g. Kurud, Dhamtari, Chhattisgarh"></div>
     <div><button class="btn" type="button" id="searchPlace">Find on map</button></div>
-    <div><select id="placeResults" aria-label="Search results"><option value="">Choose a matching place</option></select></div>
+    <div><button class="btn secondary" type="button" id="locateMe">◎ Use my current location</button></div>
+    <div class="full"><select id="placeResults" aria-label="Search results"><option value="">Choose a matching place</option></select></div>
    </div>
    <p class="hint" id="mapSearchStatus" aria-live="polite">Search a place to locate it. Choose a result to fill latitude and longitude in the Add Water form.</p>
    <div id="map"></div><div class="mapnote">Map tiles © OpenStreetMap contributors. Place search uses OpenStreetMap's Nominatim geocoder. This is a live basemap, not an official village-boundary layer. Water-record pins appear only for selected search results or coordinates you enter; no coordinates are fabricated.</div></div>
@@ -193,8 +194,26 @@ footer{margin-top:20px;padding:30px 16px}
 const KEY='jalraksha_dhamtari_records_v1';
 let records=[];
 try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
-const map=L.map('map').setView([20.70,81.55],10);
+const map=L.map('map',{zoomControl:true}).setView([20.70,81.55],10);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+let userLocationMarker=null;
+function locateMe(){
+ const status=document.getElementById('mapSearchStatus');
+ if(!navigator.geolocation){status.textContent='This browser does not support location. Search a village or select a point on the map.';return}
+ status.textContent='Requesting your device location…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const p=[pos.coords.latitude,pos.coords.longitude];
+  map.invalidateSize(true);map.setView(p,16);
+  if(userLocationMarker)map.removeLayer(userLocationMarker);
+  userLocationMarker=L.marker(p).addTo(map).bindPopup('Your current location').openPopup();
+  document.getElementById('lat').value=p[0].toFixed(6);
+  document.getElementById('lon').value=p[1].toFixed(6);
+  status.textContent='Your location is shown on the map. Coordinates copied to Add Water Data; check before saving.';
+ },err=>{
+  status.textContent=err.code===1?'Location permission was denied. Allow location access in browser settings, or search your village manually.':'Could not get location. Turn on device location and try again, or search your village manually.';
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
+document.getElementById('locateMe').addEventListener('click',locateMe);
 const markers=L.layerGroup().addTo(map);
 let searchMatches=[];
 const searchPin=L.marker([20.70,81.55],{draggable:false});
@@ -317,6 +336,9 @@ function calcGround(){const a=num('earlier'),b=num('later');if(!Number.isFinite(
    target.insertBefore(back,target.firstChild);
   }
   target.scrollIntoView({behavior:'smooth',block:'start'});
+  if(id==='mapsection'){
+   setTimeout(()=>{map.invalidateSize(true);if(districtBoundaryLayer){const b=districtBoundaryLayer.getBounds();if(b.isValid())map.fitBounds(b,{padding:[18,18]})}},250);
+  }
  }
  function showLauncher(){
   moduleSections.forEach(s=>s.hidden=true);
