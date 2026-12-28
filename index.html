@@ -53,6 +53,18 @@ input,select,textarea{border-radius:11px;padding:12px 13px;border-color:#d1e2d9}
 footer{margin-top:20px;padding:30px 16px}
 @media(max-width:760px){header{padding:20px 16px 23px}.hero{padding:24px 20px;border-radius:19px}.hero:after{right:-140px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:25px}.panel{padding:15px}#map{height:340px}.sectionhead h2{font-size:22px}}
 
+
+/* APP MODULE GRID — compact, side-by-side dashboard navigation */
+.module-section{margin:20px 0 28px}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.module-card{min-width:0;display:flex;align-items:center;gap:13px;padding:16px 14px;border:1px solid #d7e9e0;border-radius:17px;background:linear-gradient(145deg,#fff,#f4fbf7);color:var(--ink);text-decoration:none;box-shadow:0 7px 20px #123e2c0a;transition:transform .18s,box-shadow .18s,border-color .18s}
+.module-card:hover{transform:translateY(-3px);border-color:#91cdb5;box-shadow:0 12px 25px #087b6318}
+.module-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:14px;background:#e4f5ec;font-size:23px}
+.module-copy{min-width:0}.module-copy b{display:block;font-size:14px;line-height:1.25}.module-copy small{display:block;margin-top:4px;color:var(--muted);font-size:11px;line-height:1.35}
+.module-arrow{margin-left:auto;color:#0b8065;font-size:18px;font-weight:800}
+@media(max-width:760px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.module-card{padding:12px 10px;gap:9px;border-radius:14px}.module-icon{width:37px;height:37px;flex-basis:37px;border-radius:11px;font-size:20px}.module-copy b{font-size:12px}.module-copy small{font-size:10px}.module-arrow{font-size:15px}}
+@media(max-width:350px){.module-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -69,6 +81,17 @@ footer{margin-top:20px;padding:30px 16px}
   <div class="stat"><small>Gram Panchayats</small><strong>370</strong><span>Block page · updated 10 May 2022</span></div>
   <div class="stat"><small>Live water readings</small><strong id="recordCount">0</strong><span>Your saved records on this device</span></div>
  </div>
+ <section class="module-section" id="modules">
+  <div class="sectionhead"><div><div class="eyebrow">Quick access</div><h2>Explore app modules</h2><p>Tap any module to open its tools.</p></div></div>
+  <div class="module-grid">
+   <a class="module-card" href="#villageexplorer"><span class="module-icon">🏘️</span><span class="module-copy"><b>Village Explorer</b><small>Find Dhamtari villages</small></span><span class="module-arrow">›</span></a>
+   <a class="module-card" href="#mapsection"><span class="module-icon">🗺️</span><span class="module-copy"><b>District Map</b><small>Explore mapped locations</small></span><span class="module-arrow">›</span></a>
+   <a class="module-card" href="#addwater"><span class="module-icon">💧</span><span class="module-copy"><b>Add Water Data</b><small>Save field observations</small></span><span class="module-arrow">›</span></a>
+   <a class="module-card" href="#report"><span class="module-icon">📊</span><span class="module-copy"><b>Water Reports</b><small>View and export records</small></span><span class="module-arrow">›</span></a>
+   <a class="module-card" href="#calculators"><span class="module-icon">🧮</span><span class="module-copy"><b>Water Calculators</b><small>Demand and water planning</small></span><span class="module-arrow">›</span></a>
+   <a class="module-card" href="#sources"><span class="module-icon">📚</span><span class="module-copy"><b>Data Sources</b><small>Official reference links</small></span><span class="module-arrow">›</span></a>
+  </div>
+ </section>
  <section>
   <div class="sectionhead"><div><div class="eyebrow">Administrative profile</div><h2>Block-wise village coverage</h2><p>Official district portal figures.</p></div></div>
   <div class="blocks">
