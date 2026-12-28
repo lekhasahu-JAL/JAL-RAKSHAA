@@ -287,7 +287,7 @@ function render(){
  if(!visibleRecords.length)list.innerHTML='<div class="empty">'+(records.length?'No observations match this filter.':'Your added water records will appear here.')+'</div>';
  else list.innerHTML=visibleRecords.map(r=>`<div class="record"><div><b>${esc(r.village)} · ${esc(r.block)}</b><small>${esc(r.source)} · ${esc(r.status)}<br>${esc(r.date)}${r.reading!==''?' · '+esc(r.reading)+' '+esc(r.unit):''}${r.notes?' · '+esc(r.notes):''}</small></div><button class="btn danger" onclick="removeRecord('${r.id}')">Delete</button></div>`).join('');
  const counts={'Available':0,'Low supply':0,'Dry / unavailable':0,'Water quality concern':0};
- records.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
+ records.forEach(r=>{const raw=String(r.status||'').trim().toLowerCase();const key=raw==='available'?'Available':raw==='low supply'?'Low supply':(raw==='dry / unavailable'||raw==='dry'||raw==='unavailable')?'Dry / unavailable':(raw==='water quality concern'||raw==='quality concern')?'Water quality concern':null;if(key)counts[key]++;});
  document.getElementById('availableCount').textContent=counts['Available'];
  document.getElementById('lowCount').textContent=counts['Low supply'];
  document.getElementById('dryCount').textContent=counts['Dry / unavailable'];
@@ -301,7 +301,8 @@ document.getElementById('waterForm').addEventListener('submit',e=>{
  e.preventDefault();
  const latv=document.getElementById('lat').value.trim(),lonv=document.getElementById('lon').value.trim();
  if((latv&&!lonv)||(!latv&&lonv)){alert('For a map pin, enter both latitude and longitude, or leave both blank.');return}
- const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),block:block.value,village:village.value.trim(),source:sourceType.value,status:status.value,reading:reading.value,unit:unit.value,date:obsdate.value,observer:observer.value.trim(),lat:latv?Number(latv):null,lon:lonv?Number(lonv):null,notes:notes.value.trim()};
+ const byId=id=>document.getElementById(id);
+ const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),block:byId('block').value,village:byId('village').value.trim(),source:byId('sourceType').value,status:byId('status').value,reading:byId('reading').value,unit:byId('unit').value,date:byId('obsdate').value,observer:byId('observer').value.trim(),lat:latv?Number(latv):null,lon:lonv?Number(lonv):null,notes:byId('notes').value.trim()};
  records.unshift(r);persist();e.target.reset();obsdate.value=new Date().toISOString().slice(0,10);
  if(Number.isFinite(r.lat)&&Number.isFinite(r.lon)){map.setView([r.lat,r.lon],13)}
 });
