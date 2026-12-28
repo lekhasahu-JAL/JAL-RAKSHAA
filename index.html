@@ -65,6 +65,12 @@ footer{margin-top:20px;padding:30px 16px}
 @media(max-width:760px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.module-card{padding:12px 10px;gap:9px;border-radius:14px}.module-icon{width:37px;height:37px;flex-basis:37px;border-radius:11px;font-size:20px}.module-copy b{font-size:12px}.module-copy small{font-size:10px}.module-arrow{font-size:15px}}
 @media(max-width:350px){.module-grid{grid-template-columns:1fr}}
 
+
+/* MODULE HOME MODE: show a compact app launcher, then one module at a time */
+.module-view[hidden]{display:none!important}
+.module-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:9px 13px;border:1px solid #cfe4d9;border-radius:11px;background:#eaf6ef;color:#075747;font-weight:800;font-size:12px;cursor:pointer}
+.module-card.is-active{border-color:#0b8065;box-shadow:0 0 0 2px #0b80651c,0 9px 22px #087b6318}
+
 </style>
 </head>
 <body>
@@ -102,7 +108,7 @@ footer{margin-top:20px;padding:30px 16px}
   </div>
   <div class="notice">Data note: The district block page lists 653 villages and is marked updated 10 May 2022. Another district page displays a different total. This dashboard uses 653 as requested and shows the source date rather than claiming a newly verified 2026 count.</div>
  </section>
- <section id="villageexplorer">
+ <section class="module-view" id="villageexplorer" hidden>
   <div class="sectionhead"><div><div class="eyebrow">Village-level navigation</div><h2>Dhamtari village explorer</h2><p>Search a village or local water location and open its mapped position.</p></div></div>
   <div class="panel">
    <div class="explorer-tools"><input id="villageQuery" placeholder="Enter village name, e.g. Sihawa, Kurud, Megha" aria-label="Search village"><button class="btn" id="exploreVillage" type="button">Explore village</button></div>
@@ -111,7 +117,7 @@ footer{margin-top:20px;padding:30px 16px}
    <div class="boundary-note">District boundary overlay is sourced from OpenStreetMap community mapping where available. For official village polygons, use the Government of India NWIC village-boundary GeoJSON resource linked below.</div>
   </div>
  </section>
- <section id="mapsection">
+ <section class="module-view" id="mapsection" hidden>
   <div class="sectionhead"><div><div class="eyebrow">Geographic view</div><h2>Real map of Dhamtari</h2><p>OpenStreetMap roads, waterways and place labels with an available district boundary overlay.</p></div><a class="btn secondary" target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=10/20.70/81.55">Open larger map ↗</a></div>
   <div class="panel">
    <div class="formgrid" style="margin-bottom:12px">
@@ -123,7 +129,7 @@ footer{margin-top:20px;padding:30px 16px}
    <div id="map"></div><div class="mapnote">Map tiles © OpenStreetMap contributors. Place search uses OpenStreetMap's Nominatim geocoder. This is a live basemap, not an official village-boundary layer. Water-record pins appear only for selected search results or coordinates you enter; no coordinates are fabricated.</div></div>
  </section>
 
- <section id="addwater">
+ <section class="module-view" id="addwater" hidden>
   <div class="sectionhead"><div><div class="eyebrow">Field data entry</div><h2>Add water observation</h2><p>This section comes before Reports, as requested. Add a reading for a village or water source.</p></div></div>
   <div class="grid2">
    <div class="panel">
@@ -149,7 +155,7 @@ footer{margin-top:20px;padding:30px 16px}
   </div>
  </section>
 
- <section id="report">
+ <section class="module-view" id="report" hidden>
   <div class="sectionhead"><div><div class="eyebrow">Generated from your entries</div><h2>Water report</h2><p>Report counts are based only on records saved in this browser.</p></div><button class="btn" id="downloadReport">Download report (.csv)</button></div>
   <div class="stats">
    <div class="stat"><small>Available</small><strong id="availableCount">0</strong><span>Records</span></div>
@@ -160,7 +166,7 @@ footer{margin-top:20px;padding:30px 16px}
   <div class="panel"><div id="reportText" class="empty">Add water observations above to generate your district field report.</div></div>
  </section>
 
- <section id="calculators">
+ <section class="module-view" id="calculators" hidden>
   <div class="sectionhead"><div><div class="eyebrow">Planning tools</div><h2>Water calculation lab</h2><p>Keep the project's core mathematical models.</p></div></div>
   <div class="grid2">
    <div class="panel"><h3 style="margin-top:0">Village water demand</h3><div class="formgrid"><div><label>Population</label><input id="population" type="number" min="0" placeholder="e.g. 5000"></div><div><label>Supply per person (L/day)</label><input id="percapita" type="number" min="0" value="55"></div><div><label>Actual supply (L/day)</label><input id="supply" type="number" min="0" placeholder="optional"></div></div><button class="btn" onclick="calcDemand()" style="margin-top:12px">Calculate demand</button><div class="result" id="demandResult">Enter values to calculate.</div><p class="hint">55 L/person/day is an editable planning assumption, not a claim of official measured supply.</p></div>
@@ -169,7 +175,7 @@ footer{margin-top:20px;padding:30px 16px}
   <div class="panel" style="margin-top:14px"><h3 style="margin-top:0">Groundwater level change</h3><div class="formgrid"><div><label>Earlier depth below ground (m)</label><input id="earlier" type="number" step="any" placeholder="Earlier reading"></div><div><label>Later depth below ground (m)</label><input id="later" type="number" step="any" placeholder="Later reading"></div></div><button class="btn" onclick="calcGround()" style="margin-top:12px">Compare readings</button><div class="result" id="groundResult">Enter two readings to compare.</div><p class="hint">A positive change means the water level is deeper below ground; this is a comparison calculator, not a live groundwater tracker.</p></div>
  </section>
 
- <section id="sources">
+ <section class="module-view" id="sources" hidden>
   <div class="sectionhead"><div><div class="eyebrow">Reference links</div><h2>Official data sources</h2><p>Use source publications for verified measurements and latest updates.</p></div></div>
   <div class="sourcegrid">
    <a class="source" href="https://dhamtari.gov.in/en/about-district/administrative-setup/block/" target="_blank" rel="noopener"><b>Dhamtari district · Blocks & Panchayats ↗</b><span>Block-wise village and Gram Panchayat counts.</span></a>
@@ -292,6 +298,42 @@ function num(id){return Number(document.getElementById(id).value)}
 function calcDemand(){const p=num('population'),pc=num('percapita'),s=document.getElementById('supply').value===''?null:num('supply');if(p<0||pc<0||!Number.isFinite(p)||!Number.isFinite(pc)||document.getElementById('population').value===''||document.getElementById('percapita').value===''){demandResult.textContent='Enter valid population and per-person supply.';return}const d=p*pc;demandResult.innerHTML=`Estimated daily demand<br><strong>${d.toLocaleString('en-IN')} L/day</strong>${s!==null?`<br>Supply gap: <b>${Math.max(0,d-s).toLocaleString('en-IN')} L/day</b>`:''}`}
 function calcRain(){const r=num('rainfall'),a=num('roof'),e=num('efficiency');if([r,a,e].some(x=>!Number.isFinite(x))||['rainfall','roof','efficiency'].some(id=>document.getElementById(id).value==='')||e<0||e>100||r<0||a<0){rainResult.textContent='Enter valid values. Efficiency must be 0–100%.';return}const v=r*a*(e/100);rainResult.innerHTML=`Estimated harvestable water<br><strong>${v.toLocaleString('en-IN',{maximumFractionDigits:2})} litres/year</strong>`}
 function calcGround(){const a=num('earlier'),b=num('later');if(!Number.isFinite(a)||!Number.isFinite(b)||earlier.value===''||later.value===''){groundResult.textContent='Enter both groundwater readings.';return}const d=b-a;groundResult.innerHTML=`Change in depth: <strong>${d.toFixed(2)} m</strong><br>${d>0?'Water level is deeper below ground.':d<0?'Water level is closer to the ground surface.':'No change in depth.'}`}
+
+/* App-like module navigation: launcher grid -> one focused module */
+(function(){
+ const moduleIds=["villageexplorer","mapsection","addwater","report","calculators","sources"];
+ const moduleSections=moduleIds.map(id=>document.getElementById(id)).filter(Boolean);
+ const launcher=document.getElementById('modules');
+ function openModule(id){
+  const target=document.getElementById(id);
+  if(!target||!moduleIds.includes(id))return;
+  moduleSections.forEach(s=>{s.hidden=s.id!==id});
+  launcher.hidden=true;
+  document.querySelectorAll('.module-card').forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')==='#'+id));
+  let back=target.querySelector('.module-back');
+  if(!back){
+   back=document.createElement('button');back.type='button';back.className='module-back';back.textContent='← All modules';
+   back.addEventListener('click',showLauncher);
+   target.insertBefore(back,target.firstChild);
+  }
+  target.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function showLauncher(){
+  moduleSections.forEach(s=>s.hidden=true);
+  launcher.hidden=false;
+  document.querySelectorAll('.module-card').forEach(a=>a.classList.remove('is-active'));
+  launcher.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ document.querySelectorAll('.module-card').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openModule(a.getAttribute('href').slice(1))}));
+ document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href').slice(1);
+  if(moduleIds.includes(id)){e.preventDefault();openModule(id)}
+  else if(id==='modules'){e.preventDefault();showLauncher()}
+ }));
+ window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(moduleIds.includes(id))openModule(id);else if(id==='modules')showLauncher()});
+ if(moduleIds.includes(location.hash.slice(1)))openModule(location.hash.slice(1));
+})();
+
 obsdate.value=new Date().toISOString().slice(0,10);
 render();
 </script>
