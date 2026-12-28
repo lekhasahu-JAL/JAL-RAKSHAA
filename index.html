@@ -17,7 +17,7 @@ main{max-width:1180px;margin:auto;padding:20px 16px 60px}.hero{display:flex;just
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.panel,.blockcard{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 5px 18px #153d2e08}.stat small{color:var(--muted);font-weight:650}.stat strong{display:block;font-size:27px;margin:5px 0;color:var(--deep)}.stat span{font-size:11px;color:var(--muted)}
 section{margin-top:28px;scroll-margin-top:15px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}.sectionhead h2{margin:3px 0;font-size:23px}.sectionhead p{margin:0;color:var(--muted);font-size:13px}
 .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.blockcard{padding:14px}.blockcard b{display:block;font-size:14px}.blockcard strong{font-size:23px;color:var(--green)}.blockcard small{display:block;color:var(--muted);font-size:11px}
-#map{height:390px;border-radius:14px;border:1px solid var(--line);z-index:1}
+#map{height:460px;border-radius:14px;border:1px solid var(--line);z-index:1}.maplegend{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px;font-size:11px;color:var(--muted)}.maplegend span{display:inline-flex;align-items:center;gap:5px}.maplegend i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .explorer-tools{display:grid;grid-template-columns:1fr auto;gap:10px}.explorer-results{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.place-card{border:1px solid var(--line);background:#fbfefc;border-radius:12px;padding:12px;text-align:left;cursor:pointer;color:var(--ink)}.place-card b{display:block;color:var(--green);font-size:13px}.place-card small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.filterbar{display:grid;grid-template-columns:1fr 170px;gap:9px;margin:10px 0}.boundary-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px}
 @media(max-width:600px){.explorer-tools,.filterbar{grid-template-columns:1fr}.explorer-results{grid-template-columns:1fr}}.mapnote{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.5}
 label{display:block;font-size:12px;font-weight:750;margin:0 0 6px}input,select,textarea{width:100%;border:1px solid #cfe0d8;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #0b6b5715}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.full{grid-column:1/-1}.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:white;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#eaf5ef;color:var(--deep);border:1px solid var(--line)}.btn.danger{background:#fff0ee;color:#a13d34;border:1px solid #f2d1cd}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.notice{padding:12px 14px;background:#fff8e9;border:1px solid #f2dfb9;border-radius:12px;color:#745322;font-size:12px;line-height:1.5;margin-top:12px}
@@ -127,7 +127,7 @@ footer{margin-top:20px;padding:30px 16px}
     <div class="full"><select id="placeResults" aria-label="Search results"><option value="">Choose a matching place</option></select></div>
    </div>
    <p class="hint" id="mapSearchStatus" aria-live="polite">Search a place to locate it. Choose a result to fill latitude and longitude in the Add Water form.</p>
-   <div id="map"></div><div class="mapnote">Map tiles © OpenStreetMap contributors. Place search uses OpenStreetMap's Nominatim geocoder. This is a live basemap, not an official village-boundary layer. Water-record pins appear only for selected search results or coordinates you enter; no coordinates are fabricated.</div></div>
+   <div id="map"></div><div class="maplegend"><span><i style="background:#15945b"></i>Available</span><span><i style="background:#e6a23c"></i>Low supply</span><span><i style="background:#d94b45"></i>Dry / unavailable</span><span><i style="background:#8056b3"></i>Quality concern</span></div><div class="mapnote">Live OpenStreetMap base map. Coloured pins show saved water observations with coordinates. Villages without verified coordinates or observations are not assigned an invented water status.</div></div>
  </section>
 
  <section class="module-view" id="addwater" hidden>
@@ -234,7 +234,7 @@ async function exploreVillage(){
  if(!q){status.textContent='Enter a village name first.';return}
  status.textContent='Searching mapped places…';out.innerHTML='';
  try{
-  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&country=India&q='+encodeURIComponent(q+', Dhamtari, Chhattisgarh, India');
+  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=in&q='+encodeURIComponent(q+', Dhamtari, Chhattisgarh, India');
   const res=await fetch(url,{headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('search');
   const places=await res.json();if(!places.length){status.textContent='No mapped match found. Try another spelling or use the map search below.';return}
   status.textContent=places.length+' mapped match(es). Choose the correct village/place.';
@@ -251,7 +251,7 @@ document.getElementById('searchPlace').addEventListener('click',async()=>{
  if(!q){status.textContent='Please enter a village or place name.';return}
  status.textContent='Searching OpenStreetMap…';select.innerHTML='<option value="">Choose a matching place</option>';
  try{
-  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&country=India&state=Chhattisgarh&city=Dhamtari&q='+encodeURIComponent(q+' Dhamtari Chhattisgarh');
+  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=in&q='+encodeURIComponent(q+', Dhamtari, Chhattisgarh, India');
   const response=await fetch(url,{headers:{'Accept':'application/json'}});
   if(!response.ok)throw new Error('Search service unavailable');
   searchMatches=await response.json();
@@ -294,7 +294,7 @@ function render(){
  document.getElementById('qualityCount').textContent=counts['Water quality concern'];
  document.getElementById('reportText').innerHTML=records.length?`<b>Field report summary</b><p>Total observations: <b>${records.length}</b></p><p>Available: ${counts['Available']} · Low supply: ${counts['Low supply']} · Dry/unavailable: ${counts['Dry / unavailable']} · Quality concern: ${counts['Water quality concern']}</p><p>Blocks covered: ${[...new Set(records.map(r=>r.block))].map(esc).join(', ')||'None'}</p><p class="hint">Prepared from locally saved user entries. This is not an official government assessment.</p>`:'Add water observations above to generate your district field report.';
  markers.clearLayers();
- records.forEach(r=>{if(Number.isFinite(r.lat)&&Number.isFinite(r.lon)&&r.lat>=-90&&r.lat<=90&&r.lon>=-180&&r.lon<=180){L.marker([r.lat,r.lon]).bindPopup('<b>'+esc(r.village)+'</b><br>'+esc(r.block)+'<br>'+esc(r.source)+' · '+esc(r.status)).addTo(markers)}});
+ records.forEach(r=>{if(Number.isFinite(r.lat)&&Number.isFinite(r.lon)&&r.lat>=-90&&r.lat<=90&&r.lon>=-180&&r.lon<=180){const colors={'Available':'#15945b','Low supply':'#e6a23c','Dry / unavailable':'#d94b45','Water quality concern':'#8056b3'};L.circleMarker([r.lat,r.lon],{radius:9,color:'#ffffff',weight:2,fillColor:colors[r.status]||'#2878c8',fillOpacity:.95}).bindPopup('<b>'+esc(r.village)+'</b><br>'+esc(r.block)+'<br>'+esc(r.source)+' · <b>'+esc(r.status)+'</b><br>'+esc(r.date)).addTo(markers)}});
 }
 function removeRecord(id){if(confirm('Delete this water record?')){records=records.filter(r=>r.id!==id);persist()}}
 document.getElementById('waterForm').addEventListener('submit',e=>{
